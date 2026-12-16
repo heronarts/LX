@@ -1008,7 +1008,10 @@ public class LX {
 
     // NOTE(mcslee): This is a great opportunity to reclaim memory from
     // a previously open project
-    System.gc();
+    switch (change) {
+      case NEW, OPEN -> System.gc();
+      default -> {}
+    };
   }
 
   public File getProject() {
