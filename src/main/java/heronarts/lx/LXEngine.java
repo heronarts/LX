@@ -1476,6 +1476,7 @@ public class LXEngine extends LXComponent implements LXOscComponent, LXModulatio
   @Override
   public void dispose() {
     this.midi.disposeSurfaces();
+    this.midi.disposeTemplates();
 
     // Clear the project content first, patterns/effects/modulators may depend upon plugins
     this.snapshots.clear();

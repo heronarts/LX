@@ -452,6 +452,13 @@ public class LXMidiEngine extends LXComponent implements LXOscComponent {
     this.mutableSurfaces.clear();
   }
 
+  public void disposeTemplates() {
+    for (LXMidiTemplate template : this.templates) {
+      LX.dispose(template);
+    }
+    this.mutableTemplates.clear();
+  }
+
   @Override
   public void dispose() {
     synchronized (this.deviceUpdateThread) {
